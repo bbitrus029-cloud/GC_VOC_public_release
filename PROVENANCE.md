@@ -1,8 +1,34 @@
 # Provenance
 
-Preparation date: 2026-10-10. This is the actual local release-preparation date; it is not backdated.
+Original package preparation date: 2026-10-10.
 Original source branch: main. Original source HEAD: b0bcb9dce2e778ae8f3f672cefc1decf544d0e4e.
 Original source scope: one branch, six annotated freeze tags, 161 reachable commits, all reachable from main.
+
+## Grouped sensor responses and public-schema adaptation
+
+The grouped analysis was post hoc descriptive work after model freezing. On 2026-11-16 at 07:07:23 UTC,
+the investigators fixed the method before they accessed the new grouped responses. They already knew the
+cohort composition, all-cohort processing summaries and earlier modeling results. The historical execution
+ran from 07:09:08 to 07:09:10 UTC that day. These times describe method and execution provenance.
+
+| Historical authority | SHA-256 |
+| --- | --- |
+| Approved method | `8cac515cc252730118960dfdf10e4555f11a6ee8e4750c67913ec9bc8e18fd0b` |
+| Executed settings | `c7aae52dd7ddcf68dcef1a439b16dee581b11880af4b631e008e3e54e6e1eab5` |
+| Numerical source module | `6507f4d0497dae76693c21cd8faa9df491276e99e5a9b46eb021aec376ab8701` |
+| Frozen execution record | `b4849dc38e82cdad3c4b0b16b85ff08b6c1f065e6ff2adc4f598c1298e4050cb` |
+| Frozen aggregate CSV | `86dd710f0debb7f9479e6c9a3cd56a70b84b3481265583b348da7c4fd7e9a103` |
+
+On 2026-12-02 the public adaptation used the 972-row retained index and opaque string IDs to align categories
+with the released Pipeline A tensor. It reused the historical group masks, participant quantiles, channel/frame
+order and CSV serialization. The packaged CSV was copied from the authenticated historical result. The public
+calculation generates a separate CSV for comparison. Implementation, inputs and aggregate are identified in the
+release manifest. The dated verification block records the public-schema and MiniRocket checks. [Manifest](RELEASE_MANIFEST.json) · [Verification](VERIFICATION.json)
+
+The public base for this candidate is `3ac589caf9b9e9aa5277eb8ef06501ddb36a1265`, after the licensing commit
+`ee26b2bafea41c973df079e7496178b9528a36aa`. Preparation and licensing statements below and in the original
+verification blocks describe their respective historical snapshots. The local candidate awaits independent
+review and the author's publication decision.
 
 ## Historical processing
 
@@ -46,7 +72,7 @@ Annotated-tag object IDs identify tag objects; commit IDs identify their target 
 | best-model-selected | 320e3480e3d876f485bbcf21d62f79e3fc7fc2fc | 8a9a609e854c7628fba58627369f061d9aa51dd8 | sanitized-best-model-selected | a43ef6fabac69d41d58d74883bc4bc66d75def80 | 481c5f7c5db933b4b756bf11c8032e8267c29a3b |
 | modeling-frozen | 59a30bd7629fcde5dc81bb96411f076e38b31161 | 5112f80b8468d62c4f3bf630e06b2b14da78b467 | sanitized-modeling-frozen | ba75dcbc55edd71bfa006e4a03a9a16ff9a68baa | f69019d9b7edd96f18a55c6bf98e10dbdfd83802 |
 
-## Current payload lineage
+## Original payload and licensing snapshot (2026-10-10)
 
 Sanitized current payloads were added in the completed user-executed preparation commit identified above.
 All 14 ignored model files were separately exported from authenticated source files; they did not arrive

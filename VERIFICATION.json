@@ -2757,5 +2757,98 @@
     "promoted_worktree_entrypoint": "historical inference result; preserved unchanged, not rerun",
     "history": "161 sanitized historical commits, excluding later ordinary preparation commits",
     "scientific_and_model_blocks": "unchanged authenticated evidence; applies only to unchanged scientific bytes"
+  },
+  "public_schema_verification_2026_12_02": {
+    "date": "2026-12-02",
+    "scope": "Public-schema adaptation and local self-check in a package-only directory. Earlier verification and administrative blocks retain their historical scopes.",
+    "public_base_head": "3ac589caf9b9e9aa5277eb8ef06501ddb36a1265",
+    "grouped_sensor_responses": {
+      "command": "python -B scripts/run_grouped_sensor_responses.py",
+      "reference": "outputs/analysis/grouped_sensor_responses/group_channel_frame_summary.csv",
+      "reference_origin": "Authenticated historical CSV, copied byte for byte.",
+      "participants": 972,
+      "group_order": [
+        "comparators",
+        "high_grade",
+        "HC",
+        "BGL",
+        "LGIN",
+        "HGIN",
+        "EGC",
+        "AGC"
+      ],
+      "denominators": [
+        559,
+        413,
+        158,
+        352,
+        49,
+        71,
+        122,
+        220
+      ],
+      "comparison": "Independent public-input calculation and round-trip CSV readback. All columns, ordered keys, denominators and float64 quantile bit patterns agree.",
+      "rows": 84480,
+      "quantile_values": 253440,
+      "byte_identical": true,
+      "sha256": "86dd710f0debb7f9479e6c9a3cd56a70b84b3481265583b348da7c4fd7e9a103",
+      "synthetic_alignment": {
+        "shuffled_index": "categories aligned in tensor order",
+        "duplicate_id": "rejected",
+        "missing_id": "rejected",
+        "label_disagreement": "rejected"
+      },
+      "reference_as_output": "rejected; reference checksum preserved"
+    },
+    "selected_model": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python -B scripts/verify_release_models.py --model minirocket_ridge --split test",
+      "exit_status": 0,
+      "passed": true,
+      "atol": 1e-06,
+      "rtol": 0,
+      "models": [
+        {
+          "model": "minirocket_ridge",
+          "n": 195,
+          "deep_runtime": "stored",
+          "raw_max_absolute_difference": 5.551115123125783e-16,
+          "calibrated_max_absolute_difference": 9.43689570931383e-16,
+          "threshold_decisions_identical": true,
+          "passed": true
+        }
+      ]
+    },
+    "primary_point_estimates": {
+      "command": "python -B scripts/verify_primary_metrics.py",
+      "membership": "Authenticated public index and locked disjoint 777/195 split. Test prediction IDs and labels matched one to one.",
+      "score": "p_raw, round-trip parsing",
+      "decision_rule": "p_raw >= threshold_p_raw",
+      "comparison": "Exact equality with the eight saved test point estimates.",
+      "passed": true,
+      "n": 195,
+      "threshold_p_raw": 0.3418938786147648,
+      "auc_roc": 0.9222965680984243,
+      "auc_pr": 0.8554444141252222,
+      "tp": 74,
+      "tn": 97,
+      "fp": 16,
+      "fn": 8,
+      "sensitivity": 0.9024390243902439,
+      "specificity": 0.8584070796460177
+    },
+    "scope_limits": "Confidence intervals and likelihood ratios are frozen outputs. The six-model comparison and marker/fusion checks are earlier evidence.",
+    "participant_files_generated": false,
+    "package_checks": {
+      "allowlisted_files": 399,
+      "manifest_and_exact_gitignore_agree": true,
+      "file_sizes_hashes_and_license_scopes_checked": true,
+      "csv_schemas_checked": 113,
+      "npz_member_schemas_checked": 18,
+      "numerical_json_schemas_checked": 30,
+      "model_index_bindings_checked": 14,
+      "links_checked_in_updated_markdown": 72,
+      "public_commands": "Package-only copy with project module origins checked and checkout fallback reads blocked.",
+      "historical_scope": "161 sanitized commits and all six annotated freeze tags remain in the public ancestry."
+    }
   }
 }

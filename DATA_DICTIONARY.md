@@ -2,7 +2,7 @@
 
 The per-file schemas, explicit member/column order, sizes and checksums are declared in RELEASE_MANIFEST.json.
 Missing numeric CSV values retain empty fields; existing non-estimable status/reason fields and adverse results
-are retained. No computation or presentation rounding was applied to scientific CSV values. CSV floats use their
+are retained. Export preserved scientific CSV values at their stored precision. CSV floats use their
 original decimal text; arrays preserve their source dtypes and values. Use the original pandas default parser for
 feature inference, as the frozen training loader did; use round-trip parsing when comparing saved score text.
 
@@ -77,6 +77,22 @@ participant values, disposition and histories are excluded. Provenance timestamp
 training/Git/generation fields; fixed ZIP timestamps are serialization metadata. Date-grouped analyses and
 clinical-covariate analyses consequently have explicit public-data reproduction limits.
 
+### Grouped sensor responses
+
+Each row represents one point on a processed sensor response curve for a group of participants.
+The unique key is `grouping, group_id, channel, response_frame`. The first two groups use `grouping=endpoint`,
+in the order `comparators` (559 participants) and `high_grade` (413). The next six use
+`grouping=clinical_category`, ordered HC (158), BGL (352), LGIN (49), HGIN (71), EGC (122) and AGC (220).
+Within each group, channels run from S1 through S11 and frames from 0 through 959, for 84,480 rows.
+[Grouped response CSV](outputs/analysis/grouped_sensor_responses/group_channel_frame_summary.csv)
+
+`unit` is `fractional_change_from_compensated_baseline`, a dimensionless response before model normalization.
+`n_participants` is the group denominator at every frame, including the original padded frames.
+`q25`, `median` and `q75` are pointwise participant quantiles using NumPy's linear interpolation.
+Both endpoint groups pool their participants directly. The two outer quartiles bound the participant
+interquartile range (IQR), which describes between-participant variation. Values use 17 significant digits
+and can be read back to float64 with pandas `float_precision="round_trip"`.
+
 ## Data license and access status
 
 The approved datasets and numerical results are licensed under CC-BY-4.0; see LICENSE-DATA and the exact
@@ -87,5 +103,8 @@ results and aggregate verification remain data/result material even though their
 Commercial reuse, modification and redistribution are permitted under the license. Provide project/file
 attribution, the applicable license and an indication of changes as described in LICENSING.md.
 The researcher confirmed sharing permission/rights for this exact scope; no additional participant variables
-were approved or added. The license does not include withheld raw sources or private linkage. Publication/upload
-is deferred; this local licensing update awaits the user's new commit and its subsequent scope verification.
+were approved or added. The license does not include withheld raw sources or private linkage.
+
+Publication was deferred during preparation on 2026-10-10. The approved base package at commit `3ac589c`
+is now publicly available. The local candidate includes the new grouped sensor response aggregate under
+CC BY 4.0. The authors will decide separately whether to publish this update.

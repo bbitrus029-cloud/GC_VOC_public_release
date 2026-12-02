@@ -62,6 +62,8 @@
 /outputs/analysis/figure3_e010_deep_model_reconciliation_diagnostic/*
 !/outputs/analysis/figure3_unified_channel_block_permutation/
 /outputs/analysis/figure3_unified_channel_block_permutation/*
+!/outputs/analysis/grouped_sensor_responses/
+/outputs/analysis/grouped_sensor_responses/*
 !/src/training/common/
 /src/training/common/*
 !/.gitattributes
@@ -166,6 +168,7 @@
 !/outputs/analysis/figure3_unified_channel_block_permutation/cross_model_consistency.csv
 !/outputs/analysis/figure3_unified_channel_block_permutation/permutation_repeats.csv
 !/outputs/analysis/lgin_baseline_smd_oof_minirocket_ridge.csv
+!/outputs/analysis/grouped_sensor_responses/group_channel_frame_summary.csv
 !/outputs/analysis/lgin_descriptive_test_minirocket_ridge.csv
 !/outputs/analysis/lgin_postdiagnosis_disposition_baseline_context.csv
 !/outputs/analysis/lgin_postdiagnosis_disposition_primary_estimability.csv
@@ -306,6 +309,8 @@
 !/scripts/run_sample_size.py
 !/scripts/run_threshold_uncertainty.py
 !/scripts/verify_release_models.py
+!/scripts/run_grouped_sensor_responses.py
+!/scripts/verify_primary_metrics.py
 !/src/__init__.py
 !/src/analysis/__init__.py
 !/src/analysis/baseline_table.py
@@ -321,6 +326,7 @@
 !/src/analysis/fallback_padded_sensitivity.py
 !/src/analysis/figure3_e010_deep_model_reconciliation_diagnostic.py
 !/src/analysis/figure3_unified_channel_block_permutation.py
+!/src/analysis/grouped_sensor_responses.py
 !/src/analysis/lgin_layer_analysis.py
 !/src/analysis/lgin_postdiagnosis_disposition_source_closure.py
 !/src/analysis/misclassification.py
@@ -408,6 +414,7 @@
 !/tests/test_figure3_e010_deep_model_reconciliation_diagnostic.py
 !/tests/test_figure3_unified_channel_block_permutation.py
 !/tests/test_final_pkl_end_to_end.py
+!/tests/test_grouped_sensor_responses.py
 !/tests/test_jt_npordtests.py
 !/tests/test_lgin_layer_analysis.py
 !/tests/test_lgin_postdiagnosis_disposition_source_closure.py

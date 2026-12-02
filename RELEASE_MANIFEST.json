@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "status": "local_licensing_documentation_update_pending_user_commit",
-  "preparation_date": "2026-10-10",
+  "status": "local_public_schema_candidate_pending_author_review",
+  "preparation_date": "2026-12-02",
   "source_head": "b0bcb9dce2e778ae8f3f672cefc1decf544d0e4e",
   "public_allowlist": [
     ".gitattributes",
@@ -111,6 +111,7 @@
     "outputs/analysis/figure3_unified_channel_block_permutation/channel_importance_summary.csv",
     "outputs/analysis/figure3_unified_channel_block_permutation/cross_model_consistency.csv",
     "outputs/analysis/figure3_unified_channel_block_permutation/permutation_repeats.csv",
+    "outputs/analysis/grouped_sensor_responses/group_channel_frame_summary.csv",
     "outputs/analysis/lgin_baseline_smd_oof_minirocket_ridge.csv",
     "outputs/analysis/lgin_descriptive_test_minirocket_ridge.csv",
     "outputs/analysis/lgin_postdiagnosis_disposition_baseline_context.csv",
@@ -240,6 +241,7 @@
     "scripts/run_etable4_ca199_correction.py",
     "scripts/run_figure3_e010_deep_model_reconciliation_diagnostic.py",
     "scripts/run_figure3_unified_channel_block_permutation.py",
+    "scripts/run_grouped_sensor_responses.py",
     "scripts/run_lgin_postdiagnosis_disposition_source_closure.py",
     "scripts/run_optimism_correction.py",
     "scripts/run_posthoc_final_audit.py",
@@ -251,6 +253,7 @@
     "scripts/run_qc_retained_excluded_characteristics.py",
     "scripts/run_sample_size.py",
     "scripts/run_threshold_uncertainty.py",
+    "scripts/verify_primary_metrics.py",
     "scripts/verify_release_models.py",
     "src/__init__.py",
     "src/analysis/__init__.py",
@@ -267,6 +270,7 @@
     "src/analysis/fallback_padded_sensitivity.py",
     "src/analysis/figure3_e010_deep_model_reconciliation_diagnostic.py",
     "src/analysis/figure3_unified_channel_block_permutation.py",
+    "src/analysis/grouped_sensor_responses.py",
     "src/analysis/lgin_layer_analysis.py",
     "src/analysis/lgin_postdiagnosis_disposition_source_closure.py",
     "src/analysis/misclassification.py",
@@ -354,6 +358,7 @@
     "tests/test_figure3_e010_deep_model_reconciliation_diagnostic.py",
     "tests/test_figure3_unified_channel_block_permutation.py",
     "tests/test_final_pkl_end_to_end.py",
+    "tests/test_grouped_sensor_responses.py",
     "tests/test_jt_npordtests.py",
     "tests/test_lgin_layer_analysis.py",
     "tests/test_lgin_postdiagnosis_disposition_source_closure.py",
@@ -409,15 +414,15 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 21339,
-      "sha256": "39fdedeff61fd47713f3d6445ad362646b1490af37bf81d5af6ed6ae16d0bdaa",
+      "bytes": 21667,
+      "sha256": "0be9baea0ce6aac1b6ed950e59460e18405b2257ea3d029bcf02d8eb9f17fa44",
       "role": "documentation_or_release_policy",
       "license_scope": "Apache-2.0"
     },
     {
       "path": "DATA_DICTIONARY.md",
-      "bytes": 6791,
-      "sha256": "e4e5d9680150c0f4d7b4a56e16d03e468f1d52258488081815843cf2edce7ad0",
+      "bytes": 8157,
+      "sha256": "e72fd4be72368a21acb7218cb82466b4c2a8480e7942d2952c3e01298ecbfca5",
       "role": "documentation_or_release_policy",
       "license_scope": "Apache-2.0"
     },
@@ -492,15 +497,15 @@
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 21997,
-      "sha256": "f00f49595e230098ac48cf8577936ededf058237833939005b208649084a34ae",
+      "bytes": 23944,
+      "sha256": "a618e0631155d0979a90aa892d9cc3a2e57b5decfa2e1bc9ab28052d717f3490",
       "role": "documentation_or_release_policy",
       "license_scope": "Apache-2.0"
     },
     {
       "path": "README.md",
-      "bytes": 9160,
-      "sha256": "b009eeb943acf9e208728eea7cdcad9d8cd6e56ebeb67171d70dd91a2291bef6",
+      "bytes": 16610,
+      "sha256": "a563a44f24df93e791bd8b8d24a22dafe239bf20ba39debe02528eaa28f8e006",
       "role": "documentation_or_release_policy",
       "license_scope": "Apache-2.0"
     },
@@ -524,8 +529,8 @@
     },
     {
       "path": "VERIFICATION.json",
-      "bytes": 115790,
-      "sha256": "ceeee42aa7d9808017d4464b8b454eaca3c96f347bfd8b858da9ca44ac31261e",
+      "bytes": 119463,
+      "sha256": "70eb583f9ef2757e031a6110ccb1f2b91510750e6d418aada9bce6a9400c095a",
       "role": "aggregate_export_verification",
       "license_scope": "CC-BY-4.0"
     },
@@ -3355,6 +3360,61 @@
         "score_scale": "p_raw and p_cal remain distinct where present",
         "threshold_convention": "original source-specific convention, unchanged",
         "confidence_intervals": "original source method and stored bounds, unchanged"
+      },
+      "license_scope": "CC-BY-4.0"
+    },
+    {
+      "path": "outputs/analysis/grouped_sensor_responses/group_channel_frame_summary.csv",
+      "bytes": 11704948,
+      "sha256": "86dd710f0debb7f9479e6c9a3cd56a70b84b3481265583b348da7c4fd7e9a103",
+      "role": "existing_aggregate_numerical_result",
+      "schema": {
+        "format": "csv",
+        "columns": [
+          "grouping",
+          "group_id",
+          "channel",
+          "response_frame",
+          "unit",
+          "n_participants",
+          "q25",
+          "median",
+          "q75"
+        ],
+        "rows": 84480,
+        "key": [
+          "grouping",
+          "group_id",
+          "channel",
+          "response_frame"
+        ],
+        "dtypes": {
+          "grouping": "string",
+          "group_id": "string",
+          "channel": "string",
+          "response_frame": "int64",
+          "unit": "string",
+          "n_participants": "int64",
+          "q25": "float64",
+          "median": "float64",
+          "q75": "float64"
+        },
+        "missing": "none",
+        "row_order": "comparators, high_grade, HC, BGL, LGIN, HGIN, EGC, AGC; S1 through S11; frames 0 through 959",
+        "numeric_precision": "float64, 17 significant digits, round-trip parsing",
+        "units": "fractional_change_from_compensated_baseline",
+        "interval": "pointwise participant interquartile range",
+        "estimator": "NumPy linear quantiles over participants at 0.25, 0.5 and 0.75",
+        "group_denominators": [
+          559,
+          413,
+          158,
+          352,
+          49,
+          71,
+          122,
+          220
+        ]
       },
       "license_scope": "CC-BY-4.0"
     },
@@ -7652,6 +7712,13 @@
       "license_scope": "Apache-2.0"
     },
     {
+      "path": "scripts/run_grouped_sensor_responses.py",
+      "bytes": 1040,
+      "sha256": "3f9d3337b967d09b384504d8fe1b59d82ad78b6d2e32928441f656293a9e5b21",
+      "role": "scientific_code_or_synthetic_test",
+      "license_scope": "Apache-2.0"
+    },
+    {
       "path": "scripts/run_lgin_postdiagnosis_disposition_source_closure.py",
       "bytes": 1774,
       "sha256": "eb09e9d626242e95deb6efeb08dd2c72d21168b6a027d7c45a732ef2740dd03e",
@@ -7725,6 +7792,13 @@
       "path": "scripts/run_threshold_uncertainty.py",
       "bytes": 1722,
       "sha256": "9a74eb07b880d3472ef9c4ffb30ed85ec86ac9ef560de84894dbb7437bfc4d09",
+      "role": "scientific_code_or_synthetic_test",
+      "license_scope": "Apache-2.0"
+    },
+    {
+      "path": "scripts/verify_primary_metrics.py",
+      "bytes": 4303,
+      "sha256": "59ac3f09889e15002febf2b34585bb50490f05431f6e61d1c3d0884470e4a227",
       "role": "scientific_code_or_synthetic_test",
       "license_scope": "Apache-2.0"
     },
@@ -7837,6 +7911,13 @@
       "path": "src/analysis/figure3_unified_channel_block_permutation.py",
       "bytes": 137125,
       "sha256": "18da4f69e15de521022afe47faa1f1c80b8dee764db64ee48e67ee97b143c7ca",
+      "role": "scientific_code_or_synthetic_test",
+      "license_scope": "Apache-2.0"
+    },
+    {
+      "path": "src/analysis/grouped_sensor_responses.py",
+      "bytes": 6615,
+      "sha256": "0991aa4e06a9b1e52b1ef03c8ea9400d42eec8daf5c37cab3c68c5603d012d3f",
       "role": "scientific_code_or_synthetic_test",
       "license_scope": "Apache-2.0"
     },
@@ -8468,6 +8549,13 @@
       "license_scope": "Apache-2.0"
     },
     {
+      "path": "tests/test_grouped_sensor_responses.py",
+      "bytes": 958,
+      "sha256": "713967ef8ead0c56b239205f5870e8a4e78f67e4a9339f5b5905ba7d1de76047",
+      "role": "scientific_code_or_synthetic_test",
+      "license_scope": "Apache-2.0"
+    },
+    {
       "path": "tests/test_jt_npordtests.py",
       "bytes": 1549,
       "sha256": "651d45a5f7d7d21f4df222e31d137a021a7a5c96a8baf92d71e142b462cf5281",
@@ -8777,22 +8865,21 @@
     }
   ],
   "manifest_self_hash_policy": "Manifest is allowlisted but cannot contain its own byte hash; private handoff binds it.",
-  "total_payload_bytes_excluding_manifest": 102839070,
+  "total_payload_bytes_excluding_manifest": 114571698,
   "largest_file_bytes": 77617040,
   "private_preparation_distributable": false,
   "release_authorized": false,
-  "scientific_value_policy": "existing values preserved; no new scientific inference beyond export verification",
+  "scientific_value_policy": "Frozen numerical results retained. Public-schema verification covers the grouped participant quartiles, selected-model inference and primary test point estimates.",
   "public_row_order": "opaque sample ID lexicographic order",
   "date_policy": "no participant collection dates or chronological keys; classified provenance only",
   "required_remaining_checks": [
-    "user ordinary licensing/documentation commit",
-    "subsequent verification of that actual licensing commit",
-    "separate publication/upload decision",
-    "hosting/distribution configuration and any release or DOI creation, if requested"
+    "independent review of this local candidate",
+    "author commit and review of its actual scope",
+    "separate author publication and distribution decision"
   ],
   "sanitized_history_head": "0d773f541ebc313ffd31dee48c53e3b9832ef781",
   "actual_filtered_history_verified": true,
-  "public_file_count": 394,
+  "public_file_count": 399,
   "manifest_license_scope": "Apache-2.0",
   "licensing_preparation": {
     "administrative_preparation_date": "2026-10-10",
@@ -8836,5 +8923,8 @@
     },
     "standard_legal_texts": "upstream legal documents reproduced unchanged, not project-original grants",
     "third_party_exceptions": "preserved at affected routine/file scopes, not relicensed"
-  }
+  },
+  "source_head_scope": "Original source of the sanitized historical payload and licensing snapshot.",
+  "public_base_head": "3ac589caf9b9e9aa5277eb8ef06501ddb36a1265",
+  "historical_administrative_scope": "licensing_preparation records the 2026-10-10 licensing snapshot."
 }

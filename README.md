@@ -12,7 +12,26 @@ been established. LGIN findings are exploratory because biopsy can undergrade di
 differ. Cross-responsive MOS channels support sensor-response-pattern evidence; they do not identify individual
 molecules or establish disease-specific VOCs or causal effects.
 
-## Repository contents
+## Scientific questions
+
+| Question | Code and inputs | Numerical results | What can a reader reproduce? |
+| --- | --- | --- | --- |
+| How did preprocessing and QC shape the cohort and signals? | [QC and preprocessing](src/data/preprocessing.py), [stage calculations](src/analysis/efigure4_preprocessing_stage_aggregate_replay.py), [processing rules](configs/preprocessing.yaml) | [Cohort flow](outputs/analysis/posthoc_final_cohort_flow.csv), [quartiles by processing stage](outputs/analysis/efigure4_preprocessing_stage_aggregate_replay/stage_channel_frame_summary.csv) | Inspect stage summaries and exclusions. Replaying acquisition through QC requires withheld raw recordings. |
+| How was the model developed and selected? | [Training](src/training/), [selection rule](src/analysis/model_selection.py), [processed features](data/processed/features/pipeline_b_raw.csv), [locked folds](data/processed/splits/) | [Nested-CV predictions](outputs/predictions/), [MiniRocket CV summary](outputs/metrics/binary_minirocket_ridge_nested_cv_summary.csv), [selection record](docs/modeling/validated_modeling_run_summary.md) | Inspect out-of-fold (OOF) scores and compare frozen CV estimates across models. The fitted models support final-model inference. |
+| How well did the selected model perform on internal testing? | [Inference check](scripts/verify_release_models.py), [metric definitions](src/evaluation/metrics.py), [fitted models](MODEL_INDEX.json), [locked split](data/processed/splits/train_test_split.npz) | [Test predictions](outputs/predictions/binary_minirocket_ridge_test_predictions.csv), [test estimates and intervals](outputs/metrics/binary_minirocket_ridge_test_metrics.csv), [six-model binned calibration](outputs/analysis/efigure10_six_model_binned_calibration/calibration_points.csv) | Run fitted MiniRocket inference. Independently recalculate eight point estimates from the stored scores using the [primary metric check](scripts/verify_primary_metrics.py). |
+| How do modeled endoscopy yield and net benefit vary with prevalence? | [Fixed-threshold yield](src/analysis/clinical_translation.py), [decision-curve analysis](src/analysis/dca.py) | [Yield scenarios](outputs/analysis/two_tier_risk_stratification_minirocket_ridge.csv), [net benefit by threshold](outputs/analysis/dca_minirocket_ridge.csv) | Compare procedures per case at the frozen operating threshold. Inspect net benefit for `model`, `treat_all` and `treat_none` across 98 thresholds from 0.01 to 0.98. |
+| How do sensor responses vary by endpoint and clinical category? | [Grouped quantiles](src/analysis/grouped_sensor_responses.py), [processed signals](data/processed/sequences/pipeline_a_raw.npz), [retained index](data/processed/sample_index.csv) | [Group, channel and frame quartiles](outputs/analysis/grouped_sensor_responses/group_channel_frame_summary.csv) | Recalculate every cell from the 972 participants and compare the serialized table byte for byte. |
+| Which sensor channels contributed to discrimination? | [Channel-block permutation](src/analysis/figure3_unified_channel_block_permutation.py), [processed inputs](data/processed/), [fitted models](MODEL_INDEX.json) | [Per-model AUROC changes](outputs/analysis/figure3_unified_channel_block_permutation/channel_importance_summary.csv), [cross-model summary](outputs/analysis/figure3_unified_channel_block_permutation/channel_consensus_summary.csv) | Inspect the stored permutation results and [explanations](outputs/shap/). The historical permutation entry point requires original input order and execution records. |
+| How did disease spectrum, clinical covariates and biomarkers affect the comparisons? | [Subgroups](src/analysis/subgroup_analysis.py), [marker model](src/analysis/tumor_marker_model.py), [fusion](src/analysis/vocs_marker_fusion.py), [CA19-9 parsing correction](src/analysis/etable4_ca199_correction.py), [public categories](data/processed/sample_index.csv) | [Category prediction counts](outputs/analysis/efigure9_disease_category_prediction_matrix/disease_category_prediction_matrix.csv), [marker comparison](outputs/analysis/tumor_marker_lr_comparison_minirocket_ridge.csv), [fusion comparison](outputs/analysis/voc_marker_fusion_minirocket_ridge.csv), [corrected CA19-9 statistics](outputs/analysis/etable4_ca199_decimal_correction_2026-09-10/ca199_correction_statistics.csv) | Tabulate predictions by released category. Participant-level clinical-covariate and biomarker comparisons require withheld measurements and histories. |
+| How sensitive were results to cohort composition, padding and dates? | [Locked-score analyses](src/analysis/posthoc_final_locked_scores.py), [padding sensitivity](src/analysis/fallback_padded_sensitivity.py), [date-grouped validation](src/analysis/posthoc_final_date_grouped.py), [frozen predictions](outputs/predictions/) | [Score sensitivity analyses](outputs/analysis/posthoc_final_locked_score_metrics_minirocket_ridge.csv), [padding results](outputs/analysis/fallback_padded_sensitivity_all_models.csv), [date-grouped estimates](outputs/analysis/posthoc_final_date_grouped_validation_minirocket_ridge.csv) | Inspect stored aggregates. Reconstructing date groups or padding subsets requires withheld dates or per-participant QC flags. |
+
+The yield scenarios assume high-grade lesion prevalences (*p*) of 1%, 5% and 10% and hold the observed test
+sensitivity and specificity fixed. If endoscopy detects all high-grade lesions among those examined, the modeled
+number of procedures per case detected is 1/p for universal endoscopy and 1/PPV(p) for endoscopy restricted
+to model-positive individuals. PPV(p) is the positive predictive value at the assumed prevalence. The scenario
+CSV's `nne` rows report procedures per case for the model-positive strategy.
+
+## Cohort and released material
 
 - Processed signal arrays and 99-feature matrices for **972 participants**, with **777 training** and
   **195 internal-test** participants.
@@ -35,18 +54,35 @@ molecules or establish disease-specific VOCs or causal effects.
 [RELEASE_MANIFEST.json](RELEASE_MANIFEST.json) is the explicit file allowlist with artifact hashes, schemas
 and license scopes. Numerical datasets and results are distinct from finished manuscript tables.
 
-## Environment and inference
+## Reproduce the grouped responses and primary performance
 
 Use the dependency declaration in [environment.yml](environment.yml) and the recorded verification versions in
 [RUNTIME_VERSIONS.json](RUNTIME_VERSIONS.json). The commands below use an existing `gcvocs` environment.
 The deep-model GPU comparison requires one CUDA device and the recorded runtime contract.
 
-Run the selected MiniRocket model's internal-test comparison from the repository root:
+Run these commands from the package root. The first analysis calculates participant quartiles from the processed
+float64 signals, including the original padding. It aligns the index by public ID, writes a temporary CSV and
+checks it against the packaged reference. To keep the verified table, add `--output` with a new file path.
+This post hoc descriptive method was fixed after model freezing, with knowledge of earlier study results,
+before the grouped responses were examined. [Grouped analysis provenance](PROVENANCE.md#grouped-sensor-responses-and-public-schema-adaptation)
 
 ~~~bash
 conda activate gcvocs
+export PYTHONDONTWRITEBYTECODE=1 GIT_OPTIONAL_LOCKS=0
+python -B scripts/run_grouped_sensor_responses.py
 PYTHONDONTWRITEBYTECODE=1 python -B scripts/verify_release_models.py --model minirocket_ridge --split test
+python -B scripts/verify_primary_metrics.py
 ~~~
+
+The second command compares fitted-model inference with stored test predictions. The third checks the
+195 locked test members and their labels, reads stored `p_raw` with round-trip precision and applies
+`p_raw >= threshold_p_raw` (0.3418938786147648). AUROC was 0.922297 and average precision was 0.855444.
+The 74 true positives, 97 true negatives, 16 false positives and 8 false negatives give sensitivity
+74/82 (90.24%) and specificity 97/113 (85.84%). The check compares the point estimates at saved precision.
+The corresponding LR+ (6.3735) and LR− (0.1137) and their frozen intervals are the `lr_positive` and
+`lr_negative` rows with `analysis_id=frozen_primary_internal_test_lr`. [Frozen raw-score threshold](outputs/analysis/binary_minirocket_ridge_threshold_mapping.json) · [LR+ row](outputs/analysis/posthoc_final_locked_score_metrics_minirocket_ridge.csv#L22) · [LR− row](outputs/analysis/posthoc_final_locked_score_metrics_minirocket_ridge.csv#L23)
+
+## Historical six-model verification
 
 The recorded six-model comparison uses the explicit GPU runtime for the two deep models:
 
